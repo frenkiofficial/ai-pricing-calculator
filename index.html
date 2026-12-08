@@ -1,0 +1,68 @@
+<!-- Built by @frenkiofficial — https://github.com/frenkiofficial -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Pricing Calculator — price it right, first time</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">Pricing demo for shops &amp; freelancers</p>
+  <h1>AI Pricing Calculator</h1>
+  <p class="sub">Stop guessing prices. Enter your real costs, your margin, demand and the value clients see — get a defensible price, the profit per sale, and a three-tier offer you can put on a page today.</p>
+  <div id="presets" class="presets" role="group" aria-label="Example offers"></div>
+</header>
+<main>
+  <section class="layout">
+    <div class="panel">
+      <h2>Your numbers</h2>
+      <div class="form">
+        <label class="wide">Offer name<input id="inName" type="text" value="Floral Midi Dress"></label>
+        <label>Materials / tools ($)<input id="inMaterial" type="number" min="0" step="0.01" value="18"></label>
+        <label>Hours of work<input id="inHours" type="number" min="0" step="0.25" value="0.5"></label>
+        <label>Your hourly rate ($)<input id="inRate" type="number" min="0" step="0.5" value="20"></label>
+        <label>Overhead (%)<input id="inOverhead" type="number" min="0" step="1" value="15"></label>
+        <label>Target margin (%)<input id="inMargin" type="number" min="0" max="95" step="1" value="55"></label>
+        <label>Competitor price ($)<input id="inCompetitor" type="number" min="0" step="0.01" value="72"></label>
+        <label>Expected sales / month<input id="inUnits" type="number" min="0" step="1" value="120"></label>
+        <label class="wide">Demand right now <span id="demandVal" class="slider-val">7 / 10</span>
+          <input id="inDemand" type="range" min="1" max="10" step="1" value="7"></label>
+        <label class="wide">Value clients see <span id="valueVal" class="slider-val">8 / 10</span>
+          <input id="inValue" type="range" min="1" max="10" step="1" value="8"></label>
+      </div>
+      <p class="note">Demand and value are neutral at 5. Every point above or below moves the recommended price by 2% — high demand and clear value earn a higher price.</p>
+    </div>
+
+    <div class="panel result">
+      <p class="result-label">Recommended price for</p>
+      <h2 id="outName">Floral Midi Dress</h2>
+      <p id="outShelf" class="big-price">$0.00</p>
+      <p id="outVerdict" class="verdict"></p>
+      <div id="bars" class="bars"></div>
+      <table class="breakdown"><tbody id="breakdown"></tbody></table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Turn it into a three-tier offer</h2>
+    <p class="note">Most buyers pick the middle. Basic makes Standard look complete; Premium anchors the value and catches your best clients.</p>
+    <div id="tiers" class="tiers"></div>
+  </section>
+
+  <section class="panel how">
+    <h2>How the price is calculated</h2>
+    <ol>
+      <li><strong>True cost</strong> = materials + (hours × your rate), plus overhead. Below this price you lose money on every sale.</li>
+      <li><strong>Cost-plus price</strong> = true cost ÷ (1 − target margin). A 55% margin means profit is 55% of the selling price, not a 55% markup.</li>
+      <li><strong>Demand + value adjustment</strong> = ±2% per point away from neutral (5/10) on each slider.</li>
+      <li><strong>Shelf rounding</strong>: prices under $200 round to .99; above that, whole dollars.</li>
+    </ol>
+  </section>
+</main>
+<footer>Built by <a href="https://github.com/frenkiofficial">@frenkiofficial</a></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
